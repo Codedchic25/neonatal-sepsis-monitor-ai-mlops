@@ -160,10 +160,12 @@ The persistence plane adopts a high-speed decoupled configuration using a unifie
 
 13. MLOps Validation Pipeline
 
-Automated quality control gates are managed through GitHub Actions within .github/workflows/ci.yml, running on every repository push or pull request event:
+Automated quality control gates are managed through GitHub Actions within `.github/workflows/ci.yml`, running on pushes and pull requests targeting the `main`, `master`, or `develop` branches:
 1. Static Analysis & Style Enforcement: Executes ruff check . to enforce PEP 8 style standards and clear potential syntax bugs.
 2. Automated pytests: Runs a comprehensive 26-test regression pyramid verifying weight calculators, AKI kinetic formulas, and constant-time cryptographic token services.
-3. Container Image Integrity: Compiles the multi-stage Dockerfile via Docker Buildx in a virtual cloud worker to verify environmental builds without host dependencies.
+3. Container Image Integrity: Compiles the multi-stage Dockerfile via Docker Buildx in a virtual cloud worker. The image installs production dependencies only (`--no-dev`) and checks Streamlit health at `/_stcore/health`.
+
+The separate `.github/workflows/mlops.yml` evaluation runs on a weekly schedule or manual dispatch, and on pushes or pull requests only when its configured `paths` change.
 
 14. Known Limitations & Disclaimer
 

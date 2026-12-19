@@ -23,8 +23,8 @@ The project leverages `uv` for ultra-fast, predictable dependency management. Ru
 uv venv
 .venv\Scripts\activate  # On macOS/Linux use: source .venv/bin/activate
 
-# Install core and development dependencies using uv execution layers
-uv pip install -r requirements.txt
+# Install locked project and development dependencies
+uv sync --locked
 ```
 
 ### Step 3 — Inject Infrastructure Environment Handles

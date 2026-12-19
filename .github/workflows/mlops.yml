@@ -5,14 +5,33 @@
 name: Sepsis Monitor AI MLOps Pipeline
 
 on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * 1"
   push:
     branches:
       - main
       - master
+    paths:
+      - "prompts/**"
+      - "promptfoo.yaml"
+      - "mock_provider.py"
+      - "src/guardrails/**"
+      - "src/services/ai_service.py"
+      - "src/medical/rag_engine.py"
+      - ".github/workflows/mlops.yml"
   pull_request:
     branches:
       - main
       - master
+    paths:
+      - "prompts/**"
+      - "promptfoo.yaml"
+      - "mock_provider.py"
+      - "src/guardrails/**"
+      - "src/services/ai_service.py"
+      - "src/medical/rag_engine.py"
+      - ".github/workflows/mlops.yml"
 
 permissions:
   contents: read
@@ -26,13 +45,22 @@ jobs:
       - name: Checkout Source Code Repository
         uses: actions/checkout@v4
 
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+
+      - name: Install Python Environment for Mock Provider
+        run: uv sync --locked
+
       - name: Set up Node.js Runtime
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
 
       - name: Install Promptfoo CLI Globally
         run: npm install -g promptfoo
 
       - name: Execute Promptfoo AI Guardrails Evaluation Matrix
-        run: promptfoo eval -c promptfoo.yaml --no-cache
+        run: uv run promptfoo eval -c promptfoo.yaml --no-cache

@@ -28,19 +28,14 @@ jobs:
       - name: Checkout Source Code Repository
         uses: actions/checkout@v4
 
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
       - name: Set up uv
         uses: astral-sh/setup-uv@v5
         with:
           enable-cache: true
           cache-dependency-glob: "uv.lock"
 
-      - name: Install Project Dependencies
-        run: uv sync
+      - name: Install Project Dependencies (Fail-Fast Locked Sync)
+        run: uv sync --locked
 
       - name: Run Ruff Static Code Analysis
         run: uv run ruff check . --output-format=github

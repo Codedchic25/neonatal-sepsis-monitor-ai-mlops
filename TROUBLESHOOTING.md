@@ -48,7 +48,7 @@ This document provides immediate, step-by-step diagnostic procedures and resolut
 *   **Resolution:** Inject and bootstrap core package management handlers back into the runtime matrix:
     ```powershell
     uv python -m ensurepip --default-pip
-    uv pip install -r requirements.txt
+    uv sync --locked
     ```
 
 ---
